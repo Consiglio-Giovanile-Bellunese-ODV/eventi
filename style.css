@@ -97,3 +97,5 @@ a.grp div.t{min-width:0;flex:1}
 footer.foot{margin-top:36px;text-align:center}
 .wrap.mid{max-width:840px}
 .evlist{display:grid;grid-template-columns:1fr;gap:12px}
+/* Accessibilità: contorno ben visibile su link, pulsanti e menu quando ci si muove con la tastiera */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gt);outline-offset:2px}

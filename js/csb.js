@@ -304,7 +304,9 @@
   function tile(e) {
     var t = el('div', 'tile');
     t.style.background = 'linear-gradient(135deg,' + cat(e.category).color + ',' + cat(e.category).color + 'cc)';
-    t.appendChild(el('span', '', emoji(e)));
+    var em = el('span', '', emoji(e));
+    em.setAttribute('aria-hidden', 'true');
+    t.appendChild(em);
     return t;
   }
   function eventCard(e) {
@@ -371,7 +373,9 @@
       box.appendChild(img);
     } else {
       box.style.background = cat(g.category).color;
-      box.appendChild(el('span', '', TYPE_EMOJI[g.type] || cat(g.category).emoji));
+      var em = el('span', '', TYPE_EMOJI[g.type] || cat(g.category).emoji);
+      em.setAttribute('aria-hidden', 'true');
+      box.appendChild(em);
     }
     return box;
   }
@@ -398,6 +402,7 @@
     var s = el('span', 'verified', '✓');
     s.title = 'Organizzatore verificato';
     s.setAttribute('aria-label', 'Organizzatore verificato');
+    s.setAttribute('role', 'img');
     return s;
   }
 

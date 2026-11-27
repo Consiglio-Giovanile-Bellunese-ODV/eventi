@@ -24,7 +24,9 @@
 <a class="btn primary" id="open" href="https://play.google.com/store/apps/details?id=it.chesuccedebelluno.app">Apri nell'app</a>
 <a class="btn ghost no-ios" href="https://play.google.com/store/apps/details?id=it.chesuccedebelluno.app">Non hai l'app? Scaricala per Android</a>
 <p class="small" style="margin-top:16px">Su Vivi Belluno trovi gli eventi di sport, sagre, musica e cultura della provincia. <a href="/">Vedi tutti gli eventi</a></p>
-</div></div>
+</div>
+<footer class="foot small"><a href="/privacy.html">Informativa privacy</a> · <a href="/termini.html">Termini d'uso</a><br>Un progetto del Consiglio Giovanile Bellunese ODV · C.F. 93064230258 · Via Ippolito Caffi 11/B, 32100 Belluno · PEC <a href="mailto:consiglio.giovani.bl@pec.it">consiglio.giovani.bl@pec.it</a> · <a href="mailto:vivibelluno@consigliogiovanilebl.org">vivibelluno@consigliogiovanilebl.org</a></footer>
+</div>
 <script src="/js/csb.js"></script>
 <script>
 // L'evento si legge dal database partendo dal suo codice: titolo, data e luogo scritti nel link
@@ -80,7 +82,7 @@
     var pic;
     var thumb = e.thumb || e.image;
     if (thumb && /^[A-Za-z0-9+/=]+$/.test(thumb)) {
-      pic = el('img', 'photo'); pic.alt = ''; pic.src = 'data:image/jpeg;base64,' + thumb;
+      pic = el('img', 'photo'); pic.alt = title; pic.src = 'data:image/jpeg;base64,' + thumb;
     } else {
       pic = el('div', 'bigtile'); pic.appendChild(CSB.tile(e));
     }

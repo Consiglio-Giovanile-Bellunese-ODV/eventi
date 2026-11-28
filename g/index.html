@@ -38,10 +38,9 @@
     if (g.verified) h.appendChild(CSB.verifiedBadge());
     t.appendChild(h);
     var cats = [g.category].concat((g.categories || []).filter(function (c) { return c !== g.category; }));
-    var line = [cats.length > 1 ? cats.map(function (c) { return CSB.cat(c).name; }).join(', ') : CSB.cat(g.category).name, g.type, g.town];
+    var line = [cats.map(function (c) { return CSB.cat(c).name; }).join(' · '), g.town];
     t.appendChild(el('p', 'meta', line.filter(Boolean).join(' · ')));
-    var n = g.followerCount || 0;
-    if (n > 0) t.appendChild(el('p', 'meta', n === 1 ? '1 persona lo segue' : n + ' persone lo seguono'));
+    // Il numero di chi segue l'organizzatore non si mostra (scelta del 28 nov)
     head.appendChild(t);
     box.appendChild(head);
     if (g.description) box.appendChild(el('p', 'gdesc', g.description));

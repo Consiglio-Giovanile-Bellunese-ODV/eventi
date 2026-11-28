@@ -52,7 +52,9 @@
       var b = el('b', '', g.name);
       if (g.verified) b.appendChild(CSB.verifiedBadge());
       t.appendChild(b);
-      t.appendChild(el('small', '', [g.type, g.town].filter(Boolean).join(' · ')));
+      // Sezioni dell'organizzatore (dalla 0.10.8 niente tipo)
+      var cats = [g.category].concat((g.categories || []).filter(function (c) { return c !== g.category; }));
+      t.appendChild(el('small', '', [cats.map(function (c) { return CSB.cat(c).name; }).join(' · '), g.town].filter(Boolean).join(' · ')));
       var n = upcoming[g.id] || 0;
       t.appendChild(el('small', '', n ? (n === 1 ? '1 evento in arrivo' : n + ' eventi in arrivo') : 'Nessun evento in arrivo'));
       a.appendChild(t);

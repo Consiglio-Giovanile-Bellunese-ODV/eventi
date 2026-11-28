@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /app/
 
-Sitemap: https://bortovalabs.github.io/sitemap.xml
+Sitemap: https://eventi.consigliogiovanilebl.org/sitemap.xml

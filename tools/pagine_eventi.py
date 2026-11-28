@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 PROGETTO = 'che-succede-belluno'
-SITO = 'https://bortovalabs.github.io'
+SITO = 'https://eventi.consigliogiovanilebl.org'
 CARTELLA = os.path.join(os.path.dirname(__file__), '..', 'e')
 TZ = ZoneInfo('Europe/Rome')
 GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica']
@@ -148,7 +148,7 @@ def pagina(modello, eid, f):
     p = p.replace('<title>Evento · Vivi Belluno</title>', f'<title>{esc(titolo)} · Vivi Belluno</title>')
     p = p.replace('content="Un evento su Vivi Belluno"', f'content="{esc(titolo)}"')
     p = p.replace('content="Sport, sagre, musica e cultura in provincia di Belluno."', f'content="{esc(descrizione)}"')
-    p = p.replace('content="https://bortovalabs.github.io/og.png"', f'content="{foto}"')
+    p = p.replace(f'content="{SITO}/og.png"', f'content="{foto}"')
     p = re.sub(r'<!--EVENTO-->.*<!--/EVENTO-->', lambda _: f'<div id="ev">{corpo}</div>', p, flags=re.S)
     # Per Google: indirizzo principale della pagina e scheda dell'evento
     testa = f'<link rel="canonical" href="{SITO}/e/{eid}">' + dati_strutturati(eid, f, titolo, s, e, foto, gruppo, annullato)

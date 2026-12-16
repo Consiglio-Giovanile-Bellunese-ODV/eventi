@@ -246,6 +246,7 @@
     return day + ' · ' + time(e.start) + (e.end instanceof Date && e.end > e.start ? '–' + time(e.end) : '');
   }
   function priceLabel(p) {
+    if (p === -2) return 'a pagamento'; // a pagamento senza importo (prezzo variabile, app 0.11)
     if (typeof p !== 'number' || p < 0) return '';
     if (p === 0) return 'Gratis';
     var c = Math.round(p * 100);
@@ -325,7 +326,7 @@
     if (organizer(e)) body.appendChild(el('p', 'who', organizer(e)));
     var tags = el('div', 'tags');
     var pr = priceLabel(e.price);
-    if (pr) tags.appendChild(el('span', 'tag' + (pr === 'Gratis' ? ' free' : ''), pr));
+    if (pr) tags.appendChild(el('span', 'tag' + (pr === 'Gratis' ? ' free' : ''), pr.charAt(0).toUpperCase() + pr.slice(1)));
     if (e.family) tags.appendChild(el('span', 'tag fam', 'Famiglie'));
     else if (ageMin(e) >= 16) tags.appendChild(el('span', 'tag age', ageMin(e) + '+'));
     if (e.signupUrl) tags.appendChild(el('span', 'tag', 'Su iscrizione'));

@@ -106,6 +106,8 @@ def dati_strutturati(eid, f, titolo, s, e, foto, gruppo, annullato):
         ev['offers'] = {'@type': 'Offer', 'price': f'{prezzo:.2f}', 'priceCurrency': 'EUR',
                         'availability': 'https://schema.org/InStock',
                         'url': testo(f, 'signupUrl') if testo(f, 'signupUrl').startswith('https://') else f'{SITO}/e/{eid}'}
+    elif prezzo == -2:  # a pagamento senza importo (prezzo variabile, app 0.11)
+        ev['isAccessibleForFree'] = False
     testo_json = json.dumps(ev, ensure_ascii=False).replace('<', '\\u003c')
     return f'<script type="application/ld+json">{testo_json}</script>'
 
